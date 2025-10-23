@@ -19,7 +19,9 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: Padding(padding: const EdgeInsets.all(4),
+      body: ListView(
+        children: [
+          Padding(padding: const EdgeInsets.all(4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -48,9 +50,11 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
               fontSize: 10,
               fontWeight: FontWeight.bold
             ),
+          
             border: OutlineInputBorder(),
           ),
           ),
+            const SizedBox(height: 20,),
           TextFormField(
           controller: _alamatController,
           decoration: InputDecoration(
@@ -62,6 +66,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
           border: OutlineInputBorder(),
           ),
           ),
+            const SizedBox(height: 20,),
           TextFormField(controller: _usernameController,
           decoration: InputDecoration(
             labelText: 'Username',
@@ -69,6 +74,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
               fontSize: 10,
               fontWeight: FontWeight.bold
             ),
+            
             border: OutlineInputBorder(),
           ),
              validator: (value) {
@@ -78,6 +84,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
           return null;
         },
           ),
+            const SizedBox(height: 20,),
           TextFormField(controller: _passwordController,
           obscureText: _showPassword,
           maxLength: 8,
@@ -108,6 +115,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
           return null;
         },
           ),
+            const SizedBox(height: 20,),
           TextFormField(
             controller:_konfirmasipasswordController,
           decoration: InputDecoration(
@@ -131,6 +139,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
             border: OutlineInputBorder(),
           ),
           ),
+            const SizedBox(height: 20,),
           Center(
             child: ElevatedButton(
               onPressed: (){
@@ -163,6 +172,8 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
         ],
       ),
       ),
+        ],
+      )
     );
   }
 }

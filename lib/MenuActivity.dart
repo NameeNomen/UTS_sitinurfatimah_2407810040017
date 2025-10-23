@@ -65,33 +65,63 @@ class Menuactivity extends StatelessWidget {
            const SizedBox(height: 10),
            Row(
             children: [
-               Text('LKS MART', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15,color:Colors.blueAccent ),
+               Text('LKS MART', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15,color:Colors.blueAccent )),
+               const SizedBox(width: 40,),
+               Container(
+                width: 50,
+                height: 100,
+                decoration: BoxDecoration(
+                  color:Colors.grey,
+                  
+                  borderRadius: BorderRadius.all(Radius.circular(20))
+                ),
+                child: Row(
+                  children: [
+                    Text('Cari disini 😔', style: TextStyle(fontSize: 10),),
+                    const SizedBox(width: 50,),
+                    Icon(Icons.search),
+
+                  ],
+                ),
+               )
             ],
+           ),
+           Container(
+            padding: EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color:const Color.fromARGB(255, 212, 212, 212),
+            borderRadius: BorderRadius.all(Radius.circular(20)),
+            ),
+            child: Column(
+              children: [
+      //           ListView.builder(
+      //   itemCount: items.length,
+      //   itemBuilder: (context, index){
+      //       final item = items[index];
+      //       return Card(
+      //         margin: EdgeInsets.all(10),
+      //         child: ListTile(
+      //           leading: Image.asset(
+      //           item['gambar'],
+      //           width: 50,
+      //           height: 50,
+      //           fit: BoxFit.cover,
+      //         ),
+      //         title: Text(item['deskripsi']),
+      //         subtitle: Text(
+      //             "Kode:Rp${item['deskripsi']}\nRp${item['harga']}\n"),
+      //         ),
+      //       );
+      //   }
+      
+      // ) ,
+              ],
+            ),
            )
         ],
       ),
-      );
-      ListView.builder(
-        itemCount: items.length,
-        itemBuilder: (context, index){
-            final item = items[index];
-            return Card(
-              margin: EdgeInsets.all(10),
-              child: ListTile(
-                leading: Image.asset(
-                item['gambar'],
-                width: 50,
-                height: 50,
-                fit: BoxFit.cover,
-              ),
-              title: Text(item['deskripsi']),
-              subtitle: Text(
-                  "Kode:Rp${item['deskripsi']}\nRp${item['harga']}\n"),
-              ),
-            );
-        }
+      )
       
-      ) ,
     );
   }
 }
