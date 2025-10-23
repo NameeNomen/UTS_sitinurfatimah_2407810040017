@@ -9,7 +9,7 @@ class LoginActivity extends StatefulWidget {
 
 class _LoginActivityState extends State<LoginActivity> {
   bool _showPassword = true;
-  final _form = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _namaController = TextEditingController();
 final TextEditingController _alamatController = TextEditingController();
 final TextEditingController _usernameController = TextEditingController();
@@ -19,7 +19,7 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: Padding(padding: const EdgeInsets.all(20),
+      body: Padding(padding: const EdgeInsets.all(4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -32,10 +32,132 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
               ),
             ],
            ),
-          
           ),
           const SizedBox(height: 10),
-          Form(child: child)
+          Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                 Text('Daftar' ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+          Text('Silahkan isi data diri anda' ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10, color:Colors.grey),),
+          Text('Nama Lengkap' ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),),
+          TextFormField(controller: _namaController,
+          decoration: InputDecoration(
+            labelText: 'Nama Lengkap',
+            labelStyle: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold
+            ),
+            border: OutlineInputBorder(),
+          ),
+          ),
+          TextFormField(
+          controller: _alamatController,
+          decoration: InputDecoration(
+          labelText: 'Alamat',
+          labelStyle: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold
+            ),
+          border: OutlineInputBorder(),
+          ),
+          ),
+          TextFormField(controller: _usernameController,
+          decoration: InputDecoration(
+            labelText: 'Username',
+            labelStyle: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold
+            ),
+            border: OutlineInputBorder(),
+          ),
+             validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Namanya sayang jangan lupa';
+          }
+          return null;
+        },
+          ),
+          TextFormField(controller: _passwordController,
+          obscureText: _showPassword,
+          maxLength: 8,
+          decoration: InputDecoration(
+            suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _showPassword = !_showPassword;
+                    });
+                  },
+                  icon: Icon(
+                    _showPassword
+                        ? Icons.remove_red_eye
+                        : Icons.visibility_off,
+                  ),
+                ),
+            labelText: 'Min 8 characters',
+            labelStyle: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold
+            ),
+            border: OutlineInputBorder(),
+          ),
+             validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Password nya isi dulu donk';
+          }
+          return null;
+        },
+          ),
+          TextFormField(
+            controller:_konfirmasipasswordController,
+          decoration: InputDecoration(
+            suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _showPassword = !_showPassword;
+                    });
+                  },
+                  icon: Icon(
+                    _showPassword
+                        ? Icons.remove_red_eye
+                        : Icons.visibility_off,
+                  ),
+                ),
+            labelText: 'Konfirmasi password dulu yah',
+            labelStyle: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold
+            ),
+            border: OutlineInputBorder(),
+          ),
+          ),
+          Center(
+            child: ElevatedButton(
+              onPressed: (){
+                 print('Pyuh berhasil login, selamat!');
+              },
+               style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blueAccent,
+              foregroundColor: Colors.white,  
+              elevation: 5,
+              shadowColor: Colors.pinkAccent,
+
+            ),
+
+              child: Text('Button'),
+            ),
+          ),
+          Center(
+            child: Row(
+              children: [
+                Text('Sudah punya akun?',style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10,),),
+                Text('Login di sini yah', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10, color:Colors.blueAccent),)
+              ],
+            ),
+          )
+              ],
+            ),
+          ),
          
 
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uts_sitinurfatimah_2407810040017/MenuActivity.dart';
 import 'package:uts_sitinurfatimah_2407810040017/loginActivity.dart';
 
 void main() {
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home:LoginActivity(),
+      home:Menuactivity(),
     );
   }
 }
