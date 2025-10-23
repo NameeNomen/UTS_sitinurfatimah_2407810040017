@@ -16,7 +16,13 @@ class _LoginActivityState extends State<LoginActivity> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('9:40',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 10),)
+          Center(
+           child: Row(
+            children: [
+              Image.asset('assets/gambar/Logo.png')
+            ],
+           ),
+          )
         ],
       ),
       ),
