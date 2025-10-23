@@ -94,27 +94,28 @@ class Menuactivity extends StatelessWidget {
             ),
             child: Column(
               children: [
-      //           ListView.builder(
-      //   itemCount: items.length,
-      //   itemBuilder: (context, index){
-      //       final item = items[index];
-      //       return Card(
-      //         margin: EdgeInsets.all(10),
-      //         child: ListTile(
-      //           leading: Image.asset(
-      //           item['gambar'],
-      //           width: 50,
-      //           height: 50,
-      //           fit: BoxFit.cover,
-      //         ),
-      //         title: Text(item['deskripsi']),
-      //         subtitle: Text(
-      //             "Kode:Rp${item['deskripsi']}\nRp${item['harga']}\n"),
-      //         ),
-      //       );
-      //   }
+                
+                ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (context, index){
+            final item = items[index];
+            return Card(
+              margin: EdgeInsets.all(10),
+              child: ListTile(
+                leading: Image.asset(
+                item['gambar'],
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover,
+              ),
+              title: Text(item['deskripsi']),
+              subtitle: Text(
+                  "Kode:Rp${item['deskripsi']}\nRp${item['harga']}\n"),
+              ),
+            );
+        }
       
-      // ) ,
+      ) ,
               ],
             ),
            )

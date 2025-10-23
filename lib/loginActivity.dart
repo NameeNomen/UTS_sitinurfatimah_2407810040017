@@ -144,7 +144,11 @@ final TextEditingController _konfirmasipasswordController = TextEditingControlle
             child: ElevatedButton(
               onPressed: (){
                  print('Pyuh berhasil login, selamat!');
+                  Navigator.push(context, 
+          MaterialPageRoute(builder: (context) => MenuActivity());
+          );
               },
+            
                style: ElevatedButton.styleFrom(
               backgroundColor: Colors.blueAccent,
               foregroundColor: Colors.white,  
