@@ -40,7 +40,38 @@ class Menuactivity extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body:ListView.builder(
+      body:
+      Padding(padding: const EdgeInsets.all(10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+        Container(
+          decoration: BoxDecoration(
+            color:Colors.grey,
+            borderRadius: BorderRadius.only(topRight: Radius.circular(20),
+            bottomRight: Radius.circular(20))
+          ),
+          child: Row(
+            children: [
+              Image.asset('gambar/Logo.png'),
+            Text('LKS MART', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30,color:Colors.blueAccent ),
+              ),
+             
+            ],
+          ),
+         
+        ),
+
+           const SizedBox(height: 10),
+           Row(
+            children: [
+               Text('LKS MART', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15,color:Colors.blueAccent ),
+            ],
+           )
+        ],
+      ),
+      );
+      ListView.builder(
         itemCount: items.length,
         itemBuilder: (context, index){
             final item = items[index];
@@ -55,7 +86,7 @@ class Menuactivity extends StatelessWidget {
               ),
               title: Text(item['deskripsi']),
               subtitle: Text(
-                  "Kode: ${item['kode_produk']}\nHarga: Rp${item['harga']}\nStok: ${item['stok']}\nRating: ${item['rating']}"),
+                  "Kode:Rp${item['deskripsi']}\nRp${item['harga']}\n"),
               ),
             );
         }

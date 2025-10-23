@@ -60,9 +60,9 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - gambar/001.jpg
-    - gambar/001.jpg
-    - gambar/001.jpg
-    - gambar/001.jpg
+    - gambar/002.jpg
+    - gambar/003.jpg
+    - gambar/004.jpg
     - gambar/administrator 1.png
     - gambar/Tambah1.png
     - gambar/Logo.png
